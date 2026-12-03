@@ -2,12 +2,12 @@
 #define SERVER_H
 #include <netinet/in.h>
 typedef struct {
-  int sfd, cfd, port;
+  int sfd, port;
   struct sockaddr_in saddr, caddr;
 } Server;
 
 int serverInit(Server *s, int port);
-void serverRead(Server *s);
-void serverWrite(Server *s);
+ssize_t serverRecv(Server *s, void* buffor, int maxLen);
+ssize_t serverSend(Server *s, const char *data, size_t dataSize);
 void serverClose(Server *s);
 #endif
