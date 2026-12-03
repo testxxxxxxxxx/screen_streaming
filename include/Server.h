@@ -6,7 +6,8 @@ typedef struct {
   struct sockaddr_in saddr, caddr;
 } Server;
 
-void serverInit(Server *s, int port);
+int serverInit(Server *s, int port);
 void serverRead(Server *s);
 void serverWrite(Server *s);
+void serverClose(Server *s);
 #endif
